@@ -3,6 +3,8 @@
 這個專案目前先完成 Threads API 的第一版介接，並採用 `uv` + `src` layout，範圍包含：
 
 - 讀取自己的 Threads profile
+- 讀取自己的 Threads 貼文
+- 讀取 publishing limit
 - 讀取 mentions
 - 讀取自己的 replies
 - 建立並發佈文字貼文
@@ -41,6 +43,8 @@ uv run python main.py --help
 最少需求如下：
 
 - `me` 需要 `THREADS_TOKEN`
+- `posts` 需要 `THREADS_TOKEN`
+- `publishing-limit` 需要 `THREADS_TOKEN`
 - `mentions` 需要 `THREADS_TOKEN`
 - `replies` 需要 `THREADS_TOKEN`
 - `post-text` 需要 `THREADS_TOKEN`
@@ -50,6 +54,8 @@ uv run python main.py --help
 ## 權限
 
 - `me` 需要 `threads_basic`
+- `posts` 需要 `threads_basic`
+- `publishing-limit` 需要 `threads_basic`，查貼文額度時常用 `quota_usage,config`
 - `mentions` 需要 `threads_basic`、`threads_manage_mentions`
 - `replies` 需要 `threads_basic`、`threads_read_replies`
 - `post-text --reply-to-id` 需要 `threads_manage_replies`
@@ -60,6 +66,18 @@ uv run python main.py --help
 
 ```bash
 uv run mcp-threads me
+```
+
+讀取自己的貼文：
+
+```bash
+uv run mcp-threads posts --limit 10
+```
+
+讀取發文額度：
+
+```bash
+uv run mcp-threads publishing-limit
 ```
 
 讀取 mentions：
@@ -96,5 +114,6 @@ uv run mcp-threads post-text "收到" --reply-to-id <THREADS_MEDIA_ID>
 
 - Threads 文字貼文上限為 500 字元。
 - Threads 發文是兩段式流程：先建立 container，再 publish。
+- `posts` 支援 `--since`、`--until`、`--limit`。
 - `mentions` 與 `replies` 都支援 `--since`、`--until`、`--limit`。
 - 如果之後要做 MCP server，建議把目前 CLI 的幾個能力包成 MCP tools：`threads_auth_url`、`threads_profile_me`、`threads_post_text`。

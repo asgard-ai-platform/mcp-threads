@@ -45,6 +45,20 @@ def build_parser() -> argparse.ArgumentParser:
     mentions.add_argument("--until", type=int, default=None, help="結束 Unix timestamp")
     mentions.add_argument("--limit", type=int, default=None, help="筆數上限")
 
+    posts = subparsers.add_parser("posts", help="讀取自己的 Threads 貼文")
+    posts.add_argument("--fields", nargs="+", default=None, help="要查詢的欄位")
+    posts.add_argument("--since", default=None, help="起始時間，可用日期或 timestamp")
+    posts.add_argument("--until", default=None, help="結束時間，可用日期或 timestamp")
+    posts.add_argument("--limit", type=int, default=None, help="筆數上限")
+
+    publishing_limit = subparsers.add_parser("publishing-limit", help="讀取 Threads 發文額度")
+    publishing_limit.add_argument(
+        "--fields",
+        nargs="+",
+        default=["quota_usage", "config"],
+        help="要查詢的欄位，預設為 quota_usage config",
+    )
+
     replies = subparsers.add_parser("replies", help="讀取自己的 Threads 回覆")
     replies.add_argument("--fields", nargs="+", default=None, help="要查詢的欄位")
     replies.add_argument("--since", type=int, default=None, help="起始 Unix timestamp")
@@ -96,6 +110,15 @@ def main() -> None:
                 until=args.until,
                 limit=args.limit,
             )
+        elif args.command == "posts":
+            result = client.get_threads(
+                fields=tuple(args.fields) if args.fields else None,
+                since=args.since,
+                until=args.until,
+                limit=args.limit,
+            )
+        elif args.command == "publishing-limit":
+            result = client.get_publishing_limit(tuple(args.fields) if args.fields else None)
         elif args.command == "replies":
             result = client.get_user_replies(
                 fields=tuple(args.fields) if args.fields else None,

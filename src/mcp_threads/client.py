@@ -193,6 +193,34 @@ class ThreadsClient:
 
         return self._request("GET", f"/{user_id}/mentions", params=params)
 
+    def get_threads(
+        self,
+        fields: tuple[str, ...] | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        limit: int | None = None,
+    ) -> dict[str, Any]:
+        user_id = self._get_user_id()
+        params: dict[str, Any] = {}
+        if fields:
+            params["fields"] = ",".join(fields)
+        if since is not None:
+            params["since"] = since
+        if until is not None:
+            params["until"] = until
+        if limit is not None:
+            params["limit"] = limit
+
+        return self._request("GET", f"/{user_id}/threads", params=params)
+
+    def get_publishing_limit(self, fields: tuple[str, ...] | None = None) -> dict[str, Any]:
+        user_id = self._get_user_id()
+        params: dict[str, Any] = {}
+        if fields:
+            params["fields"] = ",".join(fields)
+
+        return self._request("GET", f"/{user_id}/threads_publishing_limit", params=params)
+
     def get_user_replies(
         self,
         fields: tuple[str, ...] | None = None,

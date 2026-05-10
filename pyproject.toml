@@ -4,10 +4,13 @@ version = "0.1.0"
 description = "Threads API wrapper foundation for an MCP server"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+	"mcp[cli]>=1.27.1",
+]
 
 [project.scripts]
 mcp-threads = "mcp_threads.cli:main"
+mcp-threads-server = "mcp_threads.mcp_server:main"
 
 [build-system]
 requires = ["hatchling>=1.27.0"]

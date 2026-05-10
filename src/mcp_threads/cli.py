@@ -5,6 +5,7 @@ import json
 from typing import Any
 
 from mcp_threads.client import DEFAULT_SCOPES, ThreadsAPIError, ThreadsClient, ThreadsConfig
+from mcp_threads.mcp_server import main as run_mcp_server
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -77,12 +78,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="建立 container 後等待幾秒再 publish，文字貼文預設 0 秒",
     )
 
+    subparsers.add_parser("serve", help="啟動 MCP stdio server")
+
     return parser
 
 
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
+
+    if args.command == "serve":
+        run_mcp_server()
+        return
+
     config = ThreadsConfig.from_env()
     client = ThreadsClient(config)
 

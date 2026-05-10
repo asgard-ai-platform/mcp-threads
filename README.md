@@ -8,6 +8,7 @@
 - 讀取 mentions
 - 讀取自己的 replies
 - 建立並發佈文字貼文
+- 透過 MCP tools 暴露上述能力
 
 ## 必要環境變數
 
@@ -38,6 +39,18 @@ uv run mcp-threads --help
 
 ```bash
 uv run python main.py --help
+```
+
+執行 MCP server：
+
+```bash
+uv run mcp-threads serve
+```
+
+相容別名仍可使用：
+
+```bash
+uv run mcp-threads-server
 ```
 
 最少需求如下：
@@ -116,4 +129,32 @@ uv run mcp-threads post-text "收到" --reply-to-id <THREADS_MEDIA_ID>
 - Threads 發文是兩段式流程：先建立 container，再 publish。
 - `posts` 支援 `--since`、`--until`、`--limit`。
 - `mentions` 與 `replies` 都支援 `--since`、`--until`、`--limit`。
-- 如果之後要做 MCP server，建議把目前 CLI 的幾個能力包成 MCP tools：`threads_auth_url`、`threads_profile_me`、`threads_post_text`。
+- `serve` 會啟動 MCP stdio server；`mcp-threads-server` 目前保留作為相容別名。
+- MCP server 目前使用 stdio transport，tool 名稱如下：`threads_profile_me`、`threads_posts_list`、`threads_publishing_limit`、`threads_mentions_list`、`threads_replies_list`、`threads_post_text`。
+
+## MCP 整合
+
+如果要把這個 server 掛到支援 MCP 的 client，可直接執行：
+
+```bash
+uv run mcp-threads serve
+```
+
+如果是需要 command/args 設定的 MCP host，可使用：
+
+```json
+{
+	"mcpServers": {
+		"threads": {
+			"command": "uv",
+			"args": [
+				"--directory",
+				"/Users/poyu/Codes/mcp-threads",
+				"run",
+				"mcp-threads",
+				"serve"
+			]
+		}
+	}
+}
+```

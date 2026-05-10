@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "threads": {
+      "command": "uv",
+      "args": ["run", "mcp-threads", "serve"],
+      "cwd": "${PWD}",
+      "env": {
+        "THREADS_TOKEN": "XXXXX"
+      }
+    }
+  }
+}

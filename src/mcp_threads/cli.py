@@ -39,6 +39,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="要查詢的欄位",
     )
 
+    mentions = subparsers.add_parser("mentions", help="讀取被提及的 Threads 貼文")
+    mentions.add_argument("--fields", nargs="+", default=None, help="要查詢的欄位")
+    mentions.add_argument("--since", type=int, default=None, help="起始 Unix timestamp")
+    mentions.add_argument("--until", type=int, default=None, help="結束 Unix timestamp")
+    mentions.add_argument("--limit", type=int, default=None, help="筆數上限")
+
+    replies = subparsers.add_parser("replies", help="讀取自己的 Threads 回覆")
+    replies.add_argument("--fields", nargs="+", default=None, help="要查詢的欄位")
+    replies.add_argument("--since", type=int, default=None, help="起始 Unix timestamp")
+    replies.add_argument("--until", type=int, default=None, help="結束 Unix timestamp")
+    replies.add_argument("--limit", type=int, default=None, help="筆數上限")
+
     post_text = subparsers.add_parser("post-text", help="建立並發佈文字貼文")
     post_text.add_argument("text", help="貼文文字內容")
     post_text.add_argument("--topic-tag", default=None, help="主題標籤，不需包含 #")
@@ -77,6 +89,20 @@ def main() -> None:
             result = client.refresh_long_lived_token(args.access_token)
         elif args.command == "me":
             result = client.get_me(tuple(args.fields))
+        elif args.command == "mentions":
+            result = client.get_mentions(
+                fields=tuple(args.fields) if args.fields else None,
+                since=args.since,
+                until=args.until,
+                limit=args.limit,
+            )
+        elif args.command == "replies":
+            result = client.get_user_replies(
+                fields=tuple(args.fields) if args.fields else None,
+                since=args.since,
+                until=args.until,
+                limit=args.limit,
+            )
         elif args.command == "post-text":
             result = client.create_and_publish_text_post(
                 text=args.text,

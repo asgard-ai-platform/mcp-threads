@@ -2,11 +2,9 @@
 
 這個專案目前先完成 Threads API 的第一版介接，並採用 `uv` + `src` layout，範圍包含：
 
-- 產生 OAuth 授權網址
-- 用 authorization code 換 short-lived token
-- 把 short-lived token 換成 long-lived token
-- 重新整理 long-lived token
 - 讀取自己的 Threads profile
+- 讀取 mentions
+- 讀取自己的 replies
 - 建立並發佈文字貼文
 
 ## 必要環境變數
@@ -43,9 +41,18 @@ uv run python main.py --help
 最少需求如下：
 
 - `me` 需要 `THREADS_TOKEN`
+- `mentions` 需要 `THREADS_TOKEN`
+- `replies` 需要 `THREADS_TOKEN`
 - `post-text` 需要 `THREADS_TOKEN`
 
 如果沒有設定 `THREADS_USER_ID`，程式會先呼叫 `/me` 自動取得 id，再繼續發文。
+
+## 權限
+
+- `me` 需要 `threads_basic`
+- `mentions` 需要 `threads_basic`、`threads_manage_mentions`
+- `replies` 需要 `threads_basic`、`threads_read_replies`
+- `post-text --reply-to-id` 需要 `threads_manage_replies`
 
 ## 使用方式
 
@@ -53,6 +60,18 @@ uv run python main.py --help
 
 ```bash
 uv run mcp-threads me
+```
+
+讀取 mentions：
+
+```bash
+uv run mcp-threads mentions --limit 10
+```
+
+讀取自己的 replies：
+
+```bash
+uv run mcp-threads replies --limit 10
 ```
 
 建立並發佈文字貼文：
@@ -67,8 +86,15 @@ uv run mcp-threads post-text "Hello from Threads API"
 uv run mcp-threads post-text "這是測試貼文" --topic-tag MCP --link-attachment https://example.com
 ```
 
+發一篇回覆：
+
+```bash
+uv run mcp-threads post-text "收到" --reply-to-id <THREADS_MEDIA_ID>
+```
+
 ## 注意事項
 
 - Threads 文字貼文上限為 500 字元。
 - Threads 發文是兩段式流程：先建立 container，再 publish。
+- `mentions` 與 `replies` 都支援 `--since`、`--until`、`--limit`。
 - 如果之後要做 MCP server，建議把目前 CLI 的幾個能力包成 MCP tools：`threads_auth_url`、`threads_profile_me`、`threads_post_text`。

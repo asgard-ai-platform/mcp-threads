@@ -12,13 +12,13 @@
 ## 必要環境變數
 
 ```bash
-export THREADS_APP_ID="你的 Threads App ID"
-export THREADS_APP_SECRET="你的 Threads App Secret"
-export THREADS_REDIRECT_URI="你在 Meta App 設定的 redirect URI"
-export THREADS_ACCESS_TOKEN="使用者 access token"
+export THREADS_TOKEN="account token"
 export THREADS_USER_ID="Threads user id"
 export THREADS_API_VERSION="v1.0"
 ```
+
+目前先假設 token 會直接由外部提供，CLI 會優先讀取 `THREADS_TOKEN`。
+如果同時存在舊的 `THREADS_ACCESS_TOKEN`，會把它當成備援。
 
 ## 用 uv 執行
 
@@ -42,33 +42,12 @@ uv run python main.py --help
 
 最少需求如下：
 
-- `auth-url` 需要 `THREADS_APP_ID`、`THREADS_REDIRECT_URI`
-- `exchange-code` 需要 `THREADS_APP_ID`、`THREADS_APP_SECRET`、`THREADS_REDIRECT_URI`
-- `me` 需要 `THREADS_ACCESS_TOKEN`
-- `post-text` 需要 `THREADS_ACCESS_TOKEN`、`THREADS_USER_ID`
+- `me` 需要 `THREADS_TOKEN`
+- `post-text` 需要 `THREADS_TOKEN`
 
-## 權限
-
-第一版預設用到：
-
-- `threads_basic`
-- `threads_content_publish`
-
-如果目前還在測試階段，Meta App 至少要把你的 Threads 帳號加入測試人員。
+如果沒有設定 `THREADS_USER_ID`，程式會先呼叫 `/me` 自動取得 id，再繼續發文。
 
 ## 使用方式
-
-產生授權網址：
-
-```bash
-uv run mcp-threads auth-url --state demo-state
-```
-
-用 code 換 token，並順便換成 long-lived token：
-
-```bash
-uv run mcp-threads exchange-code "<OAUTH_CODE>" --long-lived
-```
 
 讀取自己的 Threads profile：
 
@@ -88,17 +67,8 @@ uv run mcp-threads post-text "Hello from Threads API"
 uv run mcp-threads post-text "這是測試貼文" --topic-tag MCP --link-attachment https://example.com
 ```
 
-## OAuth 流程摘要
-
-1. 開啟 `auth-url` 產生的網址。
-2. 使用者授權後，Meta 會 redirect 到 `THREADS_REDIRECT_URI?code=...`。
-3. 把 `code` 拿去執行 `exchange-code`。
-4. 如果要伺服器端長期使用，建議立刻換成 long-lived token。
-5. 後續用 `THREADS_ACCESS_TOKEN` 和 `THREADS_USER_ID` 呼叫 API。
-
 ## 注意事項
 
 - Threads 文字貼文上限為 500 字元。
 - Threads 發文是兩段式流程：先建立 container，再 publish。
-- 長期 token 的換取必須在伺服器端進行，不能把 app secret 暴露到前端。
 - 如果之後要做 MCP server，建議把目前 CLI 的幾個能力包成 MCP tools：`threads_auth_url`、`threads_profile_me`、`threads_post_text`。

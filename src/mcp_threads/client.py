@@ -33,11 +33,12 @@ class ThreadsConfig:
 
     @classmethod
     def from_env(cls) -> "ThreadsConfig":
+        access_token = os.getenv("THREADS_TOKEN") or os.getenv("THREADS_ACCESS_TOKEN")
         return cls(
             app_id=os.getenv("THREADS_APP_ID", ""),
             app_secret=os.getenv("THREADS_APP_SECRET", ""),
             redirect_uri=os.getenv("THREADS_REDIRECT_URI", ""),
-            access_token=os.getenv("THREADS_ACCESS_TOKEN"),
+            access_token=access_token,
             user_id=os.getenv("THREADS_USER_ID"),
             api_version=os.getenv("THREADS_API_VERSION", DEFAULT_API_VERSION),
         )
@@ -83,6 +84,7 @@ def _encode_multipart_form_data(fields: dict[str, Any]) -> tuple[bytes, str]:
 class ThreadsClient:
     def __init__(self, config: ThreadsConfig) -> None:
         self.config = config
+        self._cached_user_id: str | None = config.user_id
 
     def authorization_url(
         self,
@@ -178,7 +180,7 @@ class ThreadsClient:
         link_attachment: str | None = None,
         reply_to_id: str | None = None,
     ) -> dict[str, Any]:
-        self._require("user_id", self.config.user_id)
+        user_id = self._get_user_id()
         self._require("text", text)
 
         if len(text) > 500:
@@ -192,14 +194,14 @@ class ThreadsClient:
             "reply_to_id": reply_to_id,
         }
 
-        return self._request("POST", f"/{self.config.user_id}/threads", data=payload)
+        return self._request("POST", f"/{user_id}/threads", data=payload)
 
     def publish_post(self, creation_id: str) -> dict[str, Any]:
-        self._require("user_id", self.config.user_id)
+        user_id = self._get_user_id()
         self._require("creation_id", creation_id)
         return self._request(
             "POST",
-            f"/{self.config.user_id}/threads_publish",
+            f"/{user_id}/threads_publish",
             data={"creation_id": creation_id},
         )
 
@@ -228,6 +230,17 @@ class ThreadsClient:
             "container": container,
             "published": published,
         }
+
+    def _get_user_id(self) -> str:
+        if self._cached_user_id:
+            return self._cached_user_id
+
+        profile = self.get_me(("id",))
+        user_id = profile.get("id")
+        self._require("user_id", user_id)
+        self._cached_user_id = str(user_id)
+        self.config.user_id = self._cached_user_id
+        return self._cached_user_id
 
     def _request(
         self,

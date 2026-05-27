@@ -1,8 +1,63 @@
-# mcp-threads
+# MCP mcp-threads
+
+[![PyPI version](https://img.shields.io/pypi/v/mcp-threads)](https://pypi.org/project/mcp-threads/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcp-threads)](https://pypi.org/project/mcp-threads/)
+[![License](https://img.shields.io/github/license/asgard-ai-platform/mcp-threads)](https://github.com/asgard-ai-platform/mcp-threads/blob/main/LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-threads?style=social)](https://github.com/asgard-ai-platform/mcp-threads/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-threads)](https://github.com/asgard-ai-platform/mcp-threads/issues)
+[![GitHub last commit](https://img.shields.io/github/last-commit/asgard-ai-platform/mcp-threads)](https://github.com/asgard-ai-platform/mcp-threads/commits/main)
+[![MCP compatible](https://img.shields.io/badge/MCP-Compatible-10B981)](https://modelcontextprotocol.io/)
+
+繁體中文: [README.zh-tw.md](README.zh-tw.md)
 
 An MCP server that wraps the Threads API for AI assistants.
 
 > **Disclaimer**: This project requires a valid Threads account token. It is intended for personal use and internal tooling only.
+
+## What This Does
+
+- Wraps key Threads API endpoints into MCP tools that AI assistants can call directly.
+- Supports profile read, posts/replies/mentions listing, publishing limit check, and text posting.
+- Provides a local stdio MCP server entrypoint for Claude Desktop / Claude Code style hosts.
+
+## Quick Start
+
+```bash
+# 1) Sync dependencies
+uv sync
+
+# 2) Export token
+export THREADS_TOKEN="<your-token>"
+
+# 3) Start MCP stdio server
+uv run mcp-threads serve
+```
+
+## Tools (6)
+
+### `threads_profile_me` - Read the authenticated profile
+
+Returns the authenticated Threads user profile.
+
+### `threads_posts_list` - List your own posts
+
+Returns posts created by the authenticated user.
+
+### `threads_publishing_limit` - Read publishing quota
+
+Returns quota usage and config for the authenticated user.
+
+### `threads_mentions_list` - List posts that mention you
+
+Returns public Threads posts that mention the authenticated user.
+
+### `threads_replies_list` - List your replies
+
+Returns replies created by the authenticated user.
+
+### `threads_post_text` - Create and publish a text post
+
+Creates a text post or reply and publishes it.
 
 ## Example
 
@@ -58,32 +113,6 @@ The repo includes `.mcp.json` for local MCP hosts:
 }
 ```
 
-Six tools are exposed:
-
-#### `threads_profile_me` — Read the authenticated profile
-
-Returns the authenticated Threads user profile.
-
-#### `threads_posts_list` — List your own posts
-
-Returns posts created by the authenticated user.
-
-#### `threads_publishing_limit` — Read publishing quota
-
-Returns quota usage and config for the authenticated user.
-
-#### `threads_mentions_list` — List posts that mention you
-
-Returns public Threads posts that mention the authenticated user.
-
-#### `threads_replies_list` — List your replies
-
-Returns replies created by the authenticated user.
-
-#### `threads_post_text` — Create and publish a text post
-
-Creates a text post or reply and publishes it.
-
 ### Running the client directly (debugging)
 
 ```bash
@@ -126,3 +155,7 @@ uv run mcp-threads post-text "Hello from Threads API"
 - Threads text posts are limited to 500 characters.
 - Posts are created in two steps: create container, then publish.
 - `serve` starts the MCP stdio server; `mcp-threads-server` is kept as a compatibility alias.
+
+## License
+
+This project uses the MIT License.

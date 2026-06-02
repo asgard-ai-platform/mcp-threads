@@ -1,25 +1,32 @@
 [project]
 name = "mcp-threads"
 version = "0.1.0"
-description = "Threads API wrapper foundation for an MCP server"
+description = "MCP server wrapping the Threads API into 6 AI-callable tools for social media content management"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.14"
-license = { text = "MIT" }
 authors = [
-	{ name = "asgard-ai-platform" },
+    { name = "asgard-ai-platform" },
 ]
+keywords = ["mcp", "threads", "social-media", "ai-agent", "claude"]
 classifiers = [
-	"Development Status :: 3 - Alpha",
-	"Intended Audience :: Developers",
-	"License :: OSI Approved :: MIT License",
-	"Programming Language :: Python :: 3",
-	"Programming Language :: Python :: 3.14",
-	"Programming Language :: Python :: 3 :: Only",
-	"Topic :: Software Development :: Libraries",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Communications",
 ]
 dependencies = [
-	"mcp[cli]>=1.27.1",
+    "mcp[cli]>=1.27.1",
 ]
+
+[project.urls]
+Homepage = "https://github.com/asgard-ai-platform/mcp-threads"
+Repository = "https://github.com/asgard-ai-platform/mcp-threads"
+Issues = "https://github.com/asgard-ai-platform/mcp-threads/issues"
 
 [project.scripts]
 mcp-threads = "mcp_threads.cli:main"

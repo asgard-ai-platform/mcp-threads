@@ -1,6 +1,18 @@
-# mcp-threads
+# MCP Threads
 
-一個包裝 Threads API 的 MCP server，提供 AI 助手使用。
+[![PyPI version](https://img.shields.io/pypi/v/mcp-threads)](https://pypi.org/project/mcp-threads/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcp-threads)](https://pypi.org/project/mcp-threads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-threads)](https://github.com/asgard-ai-platform/mcp-threads/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-threads)](https://github.com/asgard-ai-platform/mcp-threads/issues)
+[![GitHub last commit](https://img.shields.io/github/last-commit/asgard-ai-platform/mcp-threads)](https://github.com/asgard-ai-platform/mcp-threads/commits/main)
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
+
+[English](README.md)
+
+一個開源的 [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server，將 [Threads API](https://developers.facebook.com/docs/threads) 包裝成 6 個 AI 可呼叫的工具，用於社群媒體內容管理。
+
+支援 [Claude Code](https://claude.ai/code)、Claude Desktop 與任何相容 MCP 的 AI client。讓 AI agent 透過自然語言讀取個人檔案、列出貼文、回覆與提及、查詢發文額度，以及發佈文字貼文。
 
 > **聲明**：這個專案需要有效的 Threads account token。僅供個人使用與內部工具用途。
 

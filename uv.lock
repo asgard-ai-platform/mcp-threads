@@ -284,14 +284,14 @@ cli = [
 
 [[package]]
 name = "mcp-threads"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "mcp", extra = ["cli"] },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "mcp", extras = ["cli"], specifier = ">=1.27.1" }]
+requires-dist = [{ name = "mcp", extras = ["cli"], specifier = ">=1.27.1,<2" }]
 
 [[package]]
 name = "mdurl"

@@ -1,6 +1,6 @@
 [project]
 name = "mcp-threads"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server wrapping the Threads API into 6 AI-callable tools for social media content management"
 readme = "README.md"
 license = "MIT"
@@ -20,7 +20,7 @@ classifiers = [
     "Topic :: Communications",
 ]
 dependencies = [
-    "mcp[cli]>=1.27.1",
+    "mcp[cli]>=1.27.1,<2",
 ]
 
 [project.urls]
